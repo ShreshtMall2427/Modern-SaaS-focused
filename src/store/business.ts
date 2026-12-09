@@ -1,9 +1,11 @@
-import React from 'react'
+import { create } from 'zustand'
 
-const business = () => {
-  return (
-    <div>business</div>
-  )
+export interface BusinessStoreState {
+  currentBusinessId: string | null
+  setCurrentBusinessId: (id: string | null) => void
 }
 
-export default business
+export const useBusinessStore = create<BusinessStoreState>((set) => ({
+  currentBusinessId: null,
+  setCurrentBusinessId: (id) => set({ currentBusinessId: id }),
+}))

@@ -1,9 +1,10 @@
-import React from 'react'
+import { NextResponse } from 'next/server'
 
-const middleware = () => {
-  return (
-    <div>middleware</div>
-  )
+
+export function middleware() {
+  return NextResponse.next()
 }
 
-export default middleware
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+}

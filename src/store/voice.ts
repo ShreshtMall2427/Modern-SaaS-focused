@@ -1,9 +1,15 @@
-import React from 'react'
+import { create } from 'zustand'
 
-const voice = () => {
-  return (
-    <div>voice</div>
-  )
+export interface VoiceStoreState {
+  isActive: boolean
+  isMuted: boolean
+  setActive: (active: boolean) => void
+  setMuted: (muted: boolean) => void
 }
 
-export default voice
+export const useVoiceStore = create<VoiceStoreState>((set) => ({
+  isActive: false,
+  isMuted: false,
+  setActive: (isActive) => set({ isActive }),
+  setMuted: (isMuted) => set({ isMuted }),
+}))
